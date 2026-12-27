@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frog → L-Sit · ma séance</title>
+<meta name="theme-color" content="#17323a">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#17323a;--mute:#5b7278;--band:#7b3fe4;--mat:#2f8f83;--go:#ffc83d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10252b;--card:#19363e;--ink:#eef5f3;--mute:#9db8bb;--band:#b18cff;--mat:#46b8a8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:auto;padding:16px}
+h1,h2,.big{font-family:'Barlow Condensed',Impact,sans-serif;line-height:1.05;margin:8px 0}
+h1{font-size:2.8rem}h2{font-size:2rem}
+.big{font-size:5.5rem;text-align:center;font-variant-numeric:tabular-nums}
+svg{width:100%;background:var(--card);border-radius:20px;display:block}
+button{font:600 1.05rem Barlow,system-ui,sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:14px;padding:13px;width:100%;cursor:pointer;margin-top:10px}
+button.go{background:var(--go);border-color:var(--go);color:#17323a}
+button.on{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+.row{display:flex;gap:10px}
+.bar{height:8px;background:var(--card);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--mat);transition:width .4s}
+li{margin:4px 0}.mute{color:var(--mute)}.center{text-align:center}
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+// pose : tête, épaule, coude, main, hanche, genou, pied, (genou 2, pied 2)
+const lie=[35,103,55,108,75,112,98,112,100,108];
+const P={
+wipe:[[...lie,125,70,135,112],[...lie,140,95,135,112]],
+four:[[...lie,125,70,140,112,115,65,130,80],[...lie,135,85,145,112,128,78,142,92]],
+heel:[[...lie,135,110,170,112,135,105,170,102],[...lie,135,106,168,100,135,101,168,90]],
+fly:[[100,35,100,55,82,80,98,108,100,98,55,85,98,110,145,85,102,110],[100,37,100,57,82,82,98,108,100,98,55,106,98,110,145,106,102,110]],
+wrist:[[55,62,70,75,70,95,70,113,120,78,120,113,150,113],[42,68,58,78,64,96,70,113,108,80,120,113,150,113]],
+frog:[[72,75,82,85,72,98,85,113,120,95,88,98,120,113],[55,80,70,82,68,100,85,113,112,70,80,95,115,88]],
+push:[[45,60,60,68,60,90,60,113,112,86,140,98,170,113],[42,95,58,101,80,95,60,113,112,106,140,110,170,113]],
+row:[[80,45,80,62,95,88,125,95,75,110,115,110,155,108],[72,44,72,62,55,88,80,88,75,110,115,110,155,108]],
+curl:[[100,20,100,38,100,60,108,82,100,75,100,95,100,113],[100,20,100,38,100,60,116,42,100,75,100,95,100,113]],
+comp:[[88,48,85,65,92,90,98,112,75,108,115,111,160,112],[96,50,92,66,95,90,98,112,78,104,118,97,160,85]],
+crunch:[[35,103,55,108,75,112,98,112,100,108,125,72,150,82],[35,103,55,108,75,112,98,112,100,95,82,62,108,58]],
+pnf:[[140,62,128,66,128,82,128,98,95,62,97,88,100,113],[132,88,122,82,124,98,122,112,92,62,97,88,100,113]],
+jeff:[[100,20,100,38,101,58,102,78,100,70,100,92,100,113],[108,100,116,82,116,98,116,113,95,62,98,88,100,113]],
+eleph:[[138,92,125,82,128,98,130,113,90,58,105,84,95,113,88,86,80,113],[138,92,125,82,128,98,130,113,90,58,88,86,80,113,105,84,95,113]]};
+const E=(name,pose,target,cues,o={})=>({name,pose,target,cues,tempo:[1,.3,1,.3],...o});
+const W=[
+E('Essuie-glaces','wipe','30 reps',['Dos au sol, genoux à 90°, pieds plus larges que le bassin','Bascule les genoux de droite à gauche, épaules collées']),
+E('Cheville sur genou','four','15 reps par côté',['Cheville sur le genou opposé, en « 4 »','Bascule le bloc de droite à gauche, puis change de jambe']),
+E('Talon sur orteils','heel','30 reps',['Jambes tendues, un talon sur les orteils de l’autre pied','Balance les jambes et relâche le bas du dos']),
+E('Pose papillon','fly','30 reps',['Plantes de pieds jointes, genoux ouverts','Petits rebonds doux vers le sol']),
+E('Poignets','wrist','30 secondes',['Cercles lents dans les deux sens','Puis à quatre pattes, charge un peu les doigts'],{sec:30})];
+const F=E('Frog Stand','frog','5 minutes d’essais, vise 20–30 s',['Mains largeur d’épaules, doigts écartés','Genoux calés juste au-dessus des coudes','Regarde un point devant tes mains','Bascule, un pied puis l’autre. Coussin devant si besoin'],{sec:300,frog:1,tempo:[1.5,2,1.5,.5]});
+const V=[
+E('Pompes lentes','push','10 à 15 reps',['Corps gainé, poitrine près du sol','Trop facile : pieds sur le canapé'],{tempo:[3,1,.7,.3],t:1}),
+E('Rowing assis élastique','row','12 à 15 reps',['Élastique autour des pieds, dos droit','Serre les omoplates 1 s','Trop facile : double la bande'],{band:1,tempo:[1,1,2,.3],t:1}),
+E('Curl biceps élastique','curl','12 à 15 reps',['Coudes collés aux côtes, sans balancer','Sous 10 reps propres : un seul pied sous la bande'],{band:1,tempo:[1,.3,2.5,.3],t:1}),
+E('Compression assise','comp','10 à 15 secondes',['Jambes tendues et serrées, mains près des genoux','Penche le buste et décolle les talons'],{sec:12,tempo:[1,3,1,1]}),
+E('Crunch inversé lent','crunch','12 à 15 reps',['Enroule le bassin sans élan','Déroule très lentement, sans reposer les pieds'],{tempo:[1.5,.5,3,.3],t:1})];
+const S=[
+E('Étirement PNF','pnf','3 passages',['Penche-toi jusqu’à sentir les ischios','Contracte 5 s, puis relâche et descends de 2–3 cm'],{phases:[['Contracte',5],['Relâche, expire',10],['Contracte',5],['Relâche, expire',10],['Contracte',5],['Relâche, expire',10]],tempo:[2,2,2,4]}),
+E('Jefferson Curl','jeff','5 descentes lentes',['Pieds joints, menton rentré, au poids du corps','Enroule vertèbre par vertèbre, remonte pareil'],{tempo:[4,1,4,1]}),
+E('Elephant Walks','eleph','30 reps',['Mains au sol ou sur une marche','Plie un genou, tends à fond l’autre jambe'])];
+
+let mode='full',rest=45,Q=[],i=0,timer=null,anim={ex:F,t0:0},ac,lock;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
+const fig=()=>'<svg viewBox="0 0 200 130" role="img" aria-label="Démonstration animée"><rect x="12" y="116" width="176" height="6" rx="3" fill="var(--mat)"/><g id="g" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg><p class="center mute" id="beat">&nbsp;</p>';
+function draw(now){
+ requestAnimationFrame(draw);
+ const g=$('#g');if(!g)return;
+ const x=anim.ex,[a,b]=P[x.pose],T=x.tempo;
+ let t=matchMedia('(prefers-reduced-motion:reduce)').matches?T[0]:(now-anim.t0)/1000%(T[0]+T[1]+T[2]+T[3]),k,ph;
+ if(t<T[0]){k=t/T[0];ph=0}else if((t-=T[0])<T[1]){k=1;ph=1}else if((t-=T[1])<T[2]){k=1-t/T[2];ph=2}else{k=0;ph=3}
+ k=k*k*(3-2*k);
+ const p=a.map((v,n)=>v+(b[n]-v)*k),L=(...n)=>'M'+n.map(j=>p[j*2]+' '+p[j*2+1]).join('L');
+ g.innerHTML=(x.band?`<path d="${L(3,6)}" stroke="var(--band)" stroke-width="4"/>`:'')+(p.length>14?`<path d="${L(4,7,8)}" opacity=".45"/>`:'')+`<path d="${L(1,4,5,6)}"/><path d="${L(1,2,3)}"/><circle cx="${p[0]}" cy="${p[1]}" r="8" fill="var(--ink)" stroke="none"/>`;
+ if(x.t)$('#beat').textContent=['Aller, '+T[0]+' s','Tiens','Retour, '+T[2]+' s','\u00a0'][ph];
+}
+function beep(f=880,d=.15){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.2;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const stop=()=>{clearInterval(timer);timer=null};
+const fmt=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s;
+function countdown(sec,el,done){
+ stop();let end=Date.now()+sec*1000,last=sec;
+ el.textContent=fmt(sec);
+ const tick=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=fmt(r);if(r!==last){last=r;if(r>0&&r<=3)beep(660)}if(!r){stop();beep(1320,.5);navigator.vibrate&&navigator.vibrate([200,100,200]);done&&done()}};
+ timer=setInterval(tick,200);
+ return s=>{end+=s*1000;tick()};
+}
+function home(){
+ stop();lock&&lock.release().catch(()=>{});
+ const log=store('log')||[],week=log.filter(d=>Date.now()-d<6048e5).length,best=store('frog')||0;
+ anim={ex:F,t0:performance.now()};
+ const b=(on,a,l)=>`<button class="${on?'on':''}" data-${a}>${l}</button>`;
+ app.innerHTML=`<h1>Du Frog Stand au L-Sit</h1>${fig()}
+ <p><b>${week}</b> séance(s) sur 7 jours (objectif 2 à 3). Meilleur Frog Stand : <b>${best} s</b>.</p>
+ <div class="row">${b(mode=='full','m="full"','Séance complète')}${b(mode=='lazy','m="lazy"','Flemme, 10 min')}</div>
+ ${mode=='full'?`<div class="row">${b(rest==45,'r="45"','Circuit, ≈ 35 min')}${b(rest==90,'r="90"','Classique, ≈ 45 min')}</div>`:''}
+ <button class="go" id="start">Commencer la séance</button>
+ <h2>La suite</h2><p>Frog Stand, puis L-Sit, puis handstand au mur, V-Sit ou tuck planche.</p>`;
+ app.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{mode=e.dataset.m;home()});
+ app.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{rest=+e.dataset.r;home()});
+ $('#start').onclick=start;
+}
+function start(){
+ beep(1,.01);
+ navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{});
+ const vol=[];
+ if(rest==45)for(let s=1;s<4;s++)V.forEach(x=>vol.push({x,set:s}));
+ else V.forEach(x=>{for(let s=1;s<4;s++)vol.push({x,set:s})});
+ const wrap=(l,ph)=>l.map(x=>({x,ph}));
+ Q=[...wrap(W,'Échauffement'),...(mode=='full'?[{x:F,ph:'Skill'},...vol.map(v=>({...v,ph:'Volume'}))]:[]),...wrap(S,'Souplesse')];
+ i=0;show();
+}
+function show(){
+ stop();scrollTo(0,0);
+ if(i>=Q.length)return finish();
+ const{x,ph,set}=Q[i];anim={ex:x,t0:performance.now()};
+ app.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p class="mute">${ph}${set?', série '+set+' sur 3':''}</p><h2>${x.name}</h2>${fig()}<p><b>${x.target}</b></p><ul>${x.cues.map(c=>'<li>'+c+'</li>').join('')}</ul><div id="zone"></div>
+ <button class="go" id="next">${set?'Série faite':'Terminé, suivant'}</button><div class="row"><button id="prev">Précédent</button><button id="quit">Quitter</button></div>`;
+ const z=$('#zone');
+ if(x.sec||x.phases){
+  z.innerHTML=`<div class="big" id="clock">${fmt(x.sec||5)}</div><p class="center" id="label"></p><button id="run">Lancer le minuteur</button>${x.frog?'<button id="hold">Démarrer une tenue</button><p class="center" id="rec"></p>':''}`;
+  $('#run').onclick=()=>{
+   if(x.phases){let n=0;const nx=()=>{const f=x.phases[n++];if(!f){$('#label').textContent='Fini';return}$('#label').textContent=f[0];countdown(f[1],$('#clock'),nx)};nx()}
+   else countdown(x.sec,$('#clock'))};
+  if(x.frog){let t0=0,c;$('#hold').onclick=e=>{const btn=e.target;
+   if(!t0){t0=Date.now();beep();btn.textContent='Stop, je suis posé';c=setInterval(()=>{if(!btn.isConnected)return clearInterval(c);$('#rec').textContent='Tenue : '+((Date.now()-t0)/1000).toFixed(1)+' s'},100)}
+   else{clearInterval(c);const s=Math.round((Date.now()-t0)/100)/10,best=store('frog')||0;t0=0;btn.textContent='Démarrer une tenue';if(s>best)store('frog',s);$('#rec').textContent=s+' s'+(s>best?', nouveau record !':', record : '+best+' s')}}}
+ }
+ $('#next').onclick=()=>{const n=Q[i+1];i++;(Q[i-1].set&&n&&n.set)?pause():show()};
+ $('#prev').onclick=()=>{if(i){i--;show()}};
+ $('#quit').onclick=e=>{if(e.target.dataset.sure)home();else{e.target.dataset.sure=1;e.target.textContent='Confirmer ?'}};
+}
+function pause(){
+ const n=Q[i];anim={ex:n.x,t0:performance.now()};
+ app.innerHTML=`<h2 class="center">Repos</h2><div class="big" id="clock"></div><p class="center">Ensuite : <b>${n.x.name}</b>, série ${n.set} sur 3</p>${fig()}<button id="more">Ajouter 15 s</button><button class="go" id="skip">Passer le repos</button>`;
+ scrollTo(0,0);
+ const add=countdown(rest,$('#clock'),show);
+ $('#more').onclick=()=>add(15);$('#skip').onclick=show;
+}
+function finish(){
+ store('log',[...(store('log')||[]),Date.now()].slice(-100));
+ lock&&lock.release().catch(()=>{});
+ app.innerHTML='<h1 class="center">Séance bouclée 💪</h1><div class="big">✓</div><p class="center">Elle est enregistrée sur ce téléphone.</p><button class="go" id="back">Revenir à l’accueil</button>';
+ $('#back').onclick=home;
+}
+home();requestAnimationFrame(draw);
+</script>
+</body>
+</html>
